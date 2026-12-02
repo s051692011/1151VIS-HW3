@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW3｜六都房價與購屋負擔</title><meta name="description" content="以 D3.js 對照六都住宅價格指數、新聞發布時間與房價所得比；展示兩期比較的視覺化設計改善。"><link rel="stylesheet" href="style.css">
+</head><body><main class="wrap">
+<header class="hero"><div class="kicker">DATA VISUALIZATION · HOMEWORK 03</div>
+<h1>六都房價走勢，<br>以及誰更難買房？</h1>
+<p>以六都為共同觀察範圍，並列住宅價格指數、房價所得比與季度新聞。價格指數用於閱讀 2023 Q1 至 2026 Q1 的連續走勢（2016 年＝100）；房價所得比僅比較 2016 Q4、2025 Q4 兩期資料。指數高低不等於不同城市實際房價高低。</p>
+<div class="source-links"><a href="https://pip.moi.gov.tw/Publicize/Info/E1060" target="_blank" rel="noopener">住宅價格指數資料</a><a href="https://pip.moi.gov.tw/Publicize/Info/E1050" target="_blank" rel="noopener">房價負擔能力統計</a></div>
+</header>
+<div class="stats"><div class="stat"><small>2025 Q4 六都最高房價所得比</small><span class="num">14.6 倍</span><small>臺北市</small></div><div class="stat"><small>2016–2025 負擔增加最多</small><span class="num">+1.3 倍</span><small>臺中市</small></div><div class="stat"><small>價格指數觀察期</small><span class="num">13 季</span><small>2023 Q1 至 2026 Q1</small></div></div>
+
+<section class="card methodology" id="design-analysis"><div class="section-top"><div><h2>設計分析｜原始新聞如何變得更容易比較？</h2><p>選用「最難買房的城市沒變，但最危險的地方變了」作為新聞分析對象，並參考其延伸的購屋負擔互動圖表。本專案不是指出原圖錯誤，而是聚焦「跨年差異」與「新聞時間」的閱讀方式。</p></div><span class="tag">新聞圖表改善</span></div><div class="analysis-grid"><article><strong>原始新聞與圖表</strong><p>新聞以文字敘述 2016 Q4、2025 Q4 六都房價所得比；延伸圖表提供完整的互動排名與趨勢查詢，功能本身已相當完整。</p><a href="https://www.housingdecoder.com.tw/articles/housing-affordability-southward-shift" target="_blank" rel="noopener noreferrer">查看原始報導</a>　<a href="https://www.housingdecoder.com.tw/viz/affordability-race" target="_blank" rel="noopener noreferrer">查看延伸圖表</a></article><article><strong>我們想改善的閱讀任務</strong><p>單看單一年度排名時，不容易直接看出同一城市十年間增加／減少多少倍；若把房價新聞放在統計季度旁，也需要清楚說明新聞何時發布。</p></article><article><strong>本作業的改善方式</strong><p>增加兩期相連的啞鈴圖、可排序差值與正向篩選；把價格指數與購屋負擔分開呈現，並區分「新聞發布季度」與「內容涉及的季度」。</p></article></div><p class="source">分析限制：只用兩期房價所得比不能得知十年間的每季軌跡；新聞與價格指數同時出現，也不能據此推斷因果。</p></section>
+<section class="card"><div class="section-top"><div><h2>01｜六都住宅價格指數與季度新聞</h2><p>滑鼠移至折線圖查看數值；點一下圖表或下方季度按鈕，固定右側新聞。新聞按發表季度區分，另外標註所談的資料期。</p></div><span class="tag">連續季度資料</span></div>
+<div class="city-toggles" id="city-toggles" aria-label="城市篩選"></div><div class="price-layout"><div class="plot" id="priceChart"></div><aside id="quarterNews" class="quarter-news" aria-live="polite"></aside></div><div class="quarter-buttons" id="quarterButtons" aria-label="選擇新聞季度"></div>
+<p class="source">住宅價格指數為不同於房價所得比的指標；新聞用於提供政策、市場或所得面脈絡，不作為因果證明。住宅價格指數基期為 2016 年＝100，不能拿不同城市指數的高低直接比較實際房價。</p></section>
+
+<section class="card"><div class="section-top"><div><h2>02｜當期房價所得比排名</h2><p>水平長條呈現所選季度的六都負擔水準。此區是依原新聞的「房價所得比排名」概念重建的簡化圖表，非逐像素複製。</p></div><span class="tag">兩期資料</span></div>
+<div class="controls"><label for="year">選擇資料期</label><select id="year"><option value="ratio_2025q4">2025 年第 4 季</option><option value="ratio_2016q4">2016 年第 4 季</option></select></div><div class="plot" id="rankChart"></div><p class="source">房價所得比 = 中位數住宅總價 ÷ 中位數家戶年可支配所得；單位為倍。</p></section>
+
+<section class="card"><div class="section-top"><div><h2>03｜購屋負擔的兩期比較</h2><p>啞鈴圖將 2016 Q4 與 2025 Q4 放在同一座標軸，顯示十年間的淨變化。</p></div><span class="tag">D3.js Dumbbell Plot</span></div>
+<div class="controls"><label for="sort">縣市排序</label><select id="sort"><option value="delta">變化幅度：由大到小</option><option value="latest">2025 年負擔：由高到低</option><option value="city">北到南</option></select><button id="filterIncrease" type="button">只看負擔增加</button><button id="reset" type="button" class="selected">顯示全部</button></div><div class="plot" id="diffChart"></div><div class="legend"><span><i class="swatch old"></i>2016 Q4</span><span><i class="swatch new"></i>2025 Q4</span><span>右側數字：十年增加／減少（倍）</span></div>
+<div class="alert">限制：只有起點與終點兩期，不能推論中間每一季的房價所得比走勢，也不應與上方住宅價格指數混為同一種單位。更不能根據同期間新聞直接判定政策造成漲跌。</div></section>
+
+<section class="card"><div class="section-top"><div><h2>04｜新聞與資料發布索引</h2><p>依新聞發布日期排序，分別標示發布季度與所談的資料／事件季度；可依城市篩選。新聞標籤是整理分類，不等於已證實因果。</p></div><span class="tag" id="newsCount">新聞資料載入中</span></div><div class="news-filters" id="news-filters"></div><div class="news-list" id="news-list"></div></section>
+
+<section class="card"><h2>05｜資料口徑與原始數值</h2><div class="notes"><div class="note"><strong>價格指數</strong>六都 2023 Q1–2026 Q1 住宅價格指數，2016 年＝100，僅用以觀察各城市自身相對基期的走勢。</div><div class="note"><strong>購屋負擔</strong>六都 2016 Q4、2025 Q4 房價所得比，用以比較長期負擔差異。</div><div class="note"><strong>新聞對應</strong>「發布季度」根據文章日期計算；「涉及資料期」保留原專案人工對應，兩者不一定相同，亦不代表因果關係。</div></div><div class="table-wrap" id="raw-table"></div></section>
+<footer>本作業將兩份既有資料整合為六都視角；資料年份與指標維持原單位，沒有補造連續房價所得比。<a href="https://pip.moi.gov.tw/Publicize/Info/E1060" target="_blank" rel="noopener noreferrer">官方住宅價格指數</a>｜<a href="https://pip.moi.gov.tw/Publicize/Info/E1050" target="_blank" rel="noopener noreferrer">官方購屋負擔</a></footer>
+</main><div id="tip" class="tooltip"></div><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script><script src="app.js"></script></body></html>
