@@ -2,7 +2,7 @@
 
 本專案延續原始作業三的五個檔案，將六都住宅價格指數、房價所得比與房市相關報導整合成 D3.js 互動式視覺化，並加強新聞圖表的「比較任務」。
 
-## 作業三的新聞與設計改良
+## 新聞與設計改良
 
 - **主要新聞**：[數讀房市／最難買房的城市沒變，但最危險的地方變了（2026/06/04）](https://www.housingdecoder.com.tw/articles/housing-affordability-southward-shift)
 - **相關原始互動圖表**：[數讀房市／哪裡買房最吃力？全台購屋壓力大比拚](https://www.housingdecoder.com.tw/viz/affordability-race)
